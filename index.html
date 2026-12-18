@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="اختصري الأسماء العربية والإنجليزية في ملف Excel إلى أسماء ثلاثية.">
+<title>منسّق الأسماء الثلاثية</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><div class="shell brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div><strong>منسّق الأسماء</strong><small>أدوات Excel الذكية</small></div><span class="private"><span class="lock" aria-hidden="true"></span> معالجة على جهازك</span></div></header>
+<main class="shell">
+  <section class="intro">
+    <div class="hero-copy"><h1>اسم ثلاثي،<span>بلمسة واحدة.</span></h1><p>اختصري الأسماء العربية والإنجليزية من ملف Excel، وحافظي على بقية البيانات كما هي.</p></div>
+    <div class="hero-visual" aria-hidden="true"><div class="glass-sheet sheet-back"><div class="sheet-grid"></div></div><div class="glass-sheet sheet-front"><div class="sheet-top"><div class="sheet-mark">X</div><span>Excel</span></div><div class="sheet-row"><i></i><i></i><i></i></div><div class="sheet-row second"><i></i><i></i><i></i></div><div class="sheet-row third"><i></i><i></i><i></i></div></div><div class="language language-ar">أبج</div><div class="language language-en">ABC</div></div>
+  </section>
+  <section class="card upload-card" aria-labelledby="upload-title">
+    <div class="card-heading"><h2 id="upload-title">ملف الأسماء</h2><span class="file-format">XLSX</span></div>
+    <label class="dropzone" id="dropzone" for="file">
+      <span class="file-icon" aria-hidden="true"><span class="upload-glyph"></span><span class="file-fold"></span></span>
+      <strong id="upload-main">اسحبي ملف Excel هنا</strong><span id="upload-sub">أو اضغطي لاختيار ملف بصيغة XLSX</span><span class="choose">اختيار الملف</span><input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    </label>
+    <p class="notice" id="upload-status" role="status">لا يتم إرسال الملف أو الأسماء إلى أي خادم.</p>
+  </section>
+  <section class="card" id="settings" hidden>
+    <h2>تحديد الأعمدة وطريقة الاختصار</h2>
+    <div class="fields">
+      <div><label for="sheet">ورقة العمل</label><select id="sheet"></select></div>
+      <div><label for="header">رقم صف العناوين <span class="muted">(0 إذا لم توجد عناوين)</span></label><input type="number" id="header" min="0" value="1" step="1"></div>
+      <div><label for="arabic">عمود الاسم العربي</label><select id="arabic"></select></div>
+      <div><label for="english">عمود الاسم الإنجليزي</label><select id="english"></select></div>
+    </div>
+    <fieldset><legend>طريقة تكوين الاسم الثلاثي</legend><div class="options">
+      <label class="option"><input type="radio" name="mode" value="last" checked><span><strong>الأول + الثاني + الأخير</strong><small>محمد أحمد الغامدي / Sara Ahmed Ali</small></span></label>
+      <label class="option"><input type="radio" name="mode" value="first"><span><strong>أول ثلاثة أسماء</strong><small>محمد أحمد علي / Sara Ahmed Mohammed</small></span></label>
+    </div></fieldset>
+    <label class="check"><input type="checkbox" id="compound" checked> الحفاظ على الأسماء المركّبة مثل عبد الرحمن، أبو بكر، آل سعود</label>
+    <p class="notice">تبقى الأسماء المكوّنة من أقل من ثلاثة أجزاء كما هي، دون إضافة أسماء غير موجودة.</p>
+  </section>
+  <section class="card" id="preview" hidden>
+    <div class="section-head"><div><h2>معاينة الأسماء المعدّلة</h2><p class="muted" id="preview-count"></p></div></div>
+    <div class="stats"><div><span>الصفوف</span><strong id="rows-count">0</strong></div><div><span>الأسماء المعدّلة</span><strong id="changed-count">0</strong></div><div><span>أسماء تحتاج مراجعة</span><strong id="review-count">0</strong></div></div>
+    <div class="table-wrap"><table><thead><tr><th>الصف</th><th>العربي قبل</th><th>العربي بعد</th><th>الإنجليزي قبل</th><th>الإنجليزي بعد</th></tr></thead><tbody id="table"></tbody></table></div>
+    <p class="notice" id="review-note"></p>
+    <div class="actions"><button id="download" class="primary"><span class="download-glyph" aria-hidden="true"></span> تنزيل ملف Excel المعدّل</button><button id="reset" class="secondary">اختيار ملف آخر</button></div>
+    <p id="download-status" role="status" class="notice"></p>
+  </section>
+  <footer><span>جميع الحقوق محفوظة © يحيى حمدي</span><span class="footer-sep"></span><span>تُعالَج ملفاتك محليًا دون رفعها إلى خادم.</span></footer>
+</main>
+</body></html>

@@ -1,0 +1,12 @@
+OUTLOOK BULK SEND LOG
+Started: 2026-12-17 20:14:10
+Sender: Academ@myacademy.sa
+==========================================================================================
+Row=2	Email=yahyaawaf@gmail.com	Status=SENT	Code=OK	Detail=
+Row=3	Email=yhamdy@egrar.sa	Status=SENT	Code=OK	Detail=
+Row=4	Email=salosemi@egrar.sa	Status=SENT	Code=OK	Detail=
+Row=5	Email=Samya.alosemi@gmail.com	Status=SENT	Code=OK	Detail=
+Row=6	Email=aalotaibi@egrar.sa	Status=SENT	Code=OK	Detail=
+Row=7	Email=asma.alosemi25@gmail.com	Status=SENT	Code=OK	Detail=
+Row=8	Email=Maha.alfaleh4@gmail.com	Status=SENT	Code=OK	Detail=
+Row=9	Email=malfaleh@egrar.sa	Status=SENT	Code=OK	Detail=
